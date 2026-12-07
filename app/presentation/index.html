@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشرايحي | إدارة طلبات الورشة</title>
+  <meta name="description" content="تطبيق ويب ثلاثي الطبقات لإدارة طلبات ورشة أثاث: العملاء، الطلبات، وحالة كل طلب." />
+  <meta name="theme-color" content="#17100b" />
+
+  <!-- الأيقونة الصغيرة في تاب المتصفح -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- الخطوط محلية (مش محتاجة إنترنت) -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- ==========================================================
+       طبقة العرض (Presentation Tier)
+       ملفات HTML + CSS + JavaScript بس.
+       مفيش أي قاعدة عمل هنا: الواجهة بتعرض وتبعت طلبات للـ API.
+       ========================================================== -->
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#dashboard">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 3l4.8 12.6L42 20l-10 8.4L34.6 42 24 34.9 13.4 42 16 28.4 6 20l13.2-4.4L24 3z"
+                  stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">الشرايحي</span>
+          <span class="brand__sub">إدارة طلبات الورشة</span>
+        </span>
+      </a>
+
+      <nav class="tabs" id="tabs" aria-label="أقسام التطبيق">
+        <a class="tab is-active" href="#dashboard" data-view="dashboard">لوحة التحكم</a>
+        <a class="tab" href="#orders" data-view="orders">الطلبات</a>
+        <a class="tab" href="#customers" data-view="customers">العملاء</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <span class="badge-source" id="sourceBadge" title="مصدر البيانات">…</span>
+        <button class="btn btn--gold" id="newOrderBtn" type="button">
+          <span aria-hidden="true">+</span> طلب جديد
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ===================== لوحة التحكم ===================== -->
+    <section class="view" id="view-dashboard" aria-labelledby="title-dashboard">
+      <div class="page__head">
+        <div>
+          <h2 class="page__title" id="title-dashboard">لوحة التحكم</h2>
+          <p class="page__desc">نظرة سريعة على شغل الورشة النهارده</p>
+        </div>
+        <p class="page__date" id="todayLabel"></p>
+      </div>
+
+      <div class="kpis" id="kpis" aria-live="polite">
+        <!-- بتتملي من app.js -->
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card__head">
+            <h3 class="card__title">أحدث الطلبات</h3>
+            <a class="link-more" href="#orders">كل الطلبات ←</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="recentTable">
+              <thead>
+                <tr>
+                  <th>كود الطلب</th>
+                  <th>العميل</th>
+                  <th>القطعة</th>
+                  <th>الإجمالي</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="card card--side">
+          <div class="card__head">
+            <h3 class="card__title">الطلبات حسب القسم</h3>
+          </div>
+          <ul class="bars" id="categoryBars"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= الطلبات ======================= -->
+    <section class="view" id="view-orders" hidden aria-labelledby="title-orders">
+      <div class="page__head">
+        <div>
+          <h2 class="page__title" id="title-orders">الطلبات</h2>
+          <p class="page__desc">تابع كل طلب من أول ما يتسجل لحد التسليم</p>
+        </div>
+        <p class="page__count" id="ordersCount"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="statusChips" role="group" aria-label="فلترة بالحالة"></div>
+        <label class="search">
+          <span class="search__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <input type="search" id="searchInput" placeholder="ابحث بكود الطلب، اسم العميل، أو القطعة" />
+        </label>
+      </div>
+
+      <div class="card card--table">
+        <div class="table-wrap">
+          <table class="table table--orders" id="ordersTable">
+            <thead>
+              <tr>
+                <th>كود الطلب</th>
+                <th>العميل</th>
+                <th>القطعة</th>
+                <th>القسم</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+                <th>الحالة</th>
+                <th>التسليم</th>
+                <th aria-label="إجراءات"></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty" id="ordersEmpty" hidden>مفيش طلبات مطابقة للفلتر ده.</p>
+      </div>
+    </section>
+
+    <!-- ======================= العملاء ======================= -->
+    <section class="view" id="view-customers" hidden aria-labelledby="title-customers">
+      <div class="page__head">
+        <div>
+          <h2 class="page__title" id="title-customers">العملاء</h2>
+          <p class="page__desc">كل عميل وطلباته وقيمة مشترياته</p>
+        </div>
+        <button class="btn btn--ghost" id="newCustomerBtn" type="button">+ إضافة عميل</button>
+      </div>
+
+      <div class="card card--table">
+        <div class="table-wrap">
+          <table class="table table--customers" id="customersTable">
+            <thead>
+              <tr>
+                <th>العميل</th>
+                <th>الهاتف</th>
+                <th>المدينة</th>
+                <th>عدد الطلبات</th>
+                <th>قيمة المشتريات</th>
+                <th aria-label="إجراءات"></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty" id="customersEmpty" hidden>مفيش عملاء مسجلين لسه.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>تطبيق ويب ثلاثي الطبقات — طبقة عرض (HTML/CSS/JS) + طبقة منطق (Node/Express) + طبقة بيانات (JSON)</p>
+  </footer>
+
+  <!-- ==================== نافذة طلب جديد ==================== -->
+  <div class="modal" id="orderModal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+      <div class="modal__head">
+        <h3 id="orderModalTitle">طلب جديد</h3>
+        <button class="icon-btn" type="button" data-close-modal aria-label="إغلاق">✕</button>
+      </div>
+
+      <form class="form" id="orderForm" novalidate>
+        <div class="field field--full">
+          <label for="f-customer">العميل</label>
+          <select id="f-customer" name="customerId" required>
+            <option value="">— اختار عميل —</option>
+          </select>
+        </div>
+
+        <div class="field field--full">
+          <label for="f-item">وصف القطعة</label>
+          <input id="f-item" name="item" type="text" required
+                 placeholder="مثال: ركنة ٧ مقاعد — قماش كتان بيج" />
+        </div>
+
+        <div class="field">
+          <label for="f-category">القسم</label>
+          <select id="f-category" name="category" required>
+            <option value="موبيليا">موبيليا</option>
+            <option value="تنجيد">تنجيد</option>
+            <option value="ستائر">ستائر</option>
+            <option value="مراتب">مراتب</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-quantity">الكمية</label>
+          <input id="f-quantity" name="quantity" type="number" min="1" value="1" required />
+        </div>
+
+        <div class="field">
+          <label for="f-price">سعر الوحدة (ج.م)</label>
+          <input id="f-price" name="unitPrice" type="number" min="0" step="50" placeholder="0" required />
+        </div>
+
+        <div class="field">
+          <label for="f-due">تاريخ التسليم</label>
+          <input id="f-due" name="dueDate" type="date" />
+        </div>
+
+        <div class="field field--full">
+          <label for="f-notes">ملاحظات</label>
+          <textarea id="f-notes" name="notes" rows="2" placeholder="اختياري"></textarea>
+        </div>
+
+        <div class="form__total">
+          <span>إجمالي الطلب</span>
+          <strong id="formTotal">0 ج.م</strong>
+        </div>
+
+        <p class="form__error" id="orderFormError" hidden></p>
+
+        <div class="form__actions">
+          <button class="btn btn--gold" type="submit" id="orderSubmitBtn">حفظ الطلب</button>
+          <button class="btn btn--ghost" type="button" data-close-modal>إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة عميل جديد ==================== -->
+  <div class="modal" id="customerModal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+      <div class="modal__head">
+        <h3 id="customerModalTitle">عميل جديد</h3>
+        <button class="icon-btn" type="button" data-close-modal aria-label="إغلاق">✕</button>
+      </div>
+
+      <form class="form" id="customerForm" novalidate>
+        <div class="field field--full">
+          <label for="c-name">الاسم</label>
+          <input id="c-name" name="name" type="text" required placeholder="اسم العميل" />
+        </div>
+        <div class="field">
+          <label for="c-phone">الهاتف</label>
+          <input id="c-phone" name="phone" type="tel" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="c-city">المدينة</label>
+          <input id="c-city" name="city" type="text" placeholder="طنطا" />
+        </div>
+        <div class="field field--full">
+          <label for="c-address">العنوان</label>
+          <input id="c-address" name="address" type="text" placeholder="الشارع / علامة مميزة" />
+        </div>
+
+        <p class="form__error" id="customerFormError" hidden></p>
+
+        <div class="form__actions">
+          <button class="btn btn--gold" type="submit">حفظ العميل</button>
+          <button class="btn btn--ghost" type="button" data-close-modal>إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- رسالة صغيرة تظهر أسفل الشاشة -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

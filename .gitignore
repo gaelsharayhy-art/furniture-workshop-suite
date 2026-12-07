@@ -1,0 +1,17 @@
+# ملفات النظام والمكتبات
+node_modules/
+npm-debug.log*
+
+# قاعدة البيانات المحلية (بتتعمل تلقائيًا من البيانات التجريبية)
+app/data/store/db.json
+app/data/store/db.json.tmp
+
+# إعدادات المحرر
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ملفات مؤقتة
+*.log
+_site/

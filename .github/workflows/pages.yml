@@ -1,0 +1,59 @@
+# نشر المجلة والتطبيق على GitHub Pages
+#
+# الفكرة: GitHub Pages بيقدّم موقعًا واحدًا لكل ريبو، وإحنا عندنا مشروعين.
+# الوركفلو ده بيجمعهم في مجلد واحد قبل النشر:
+#   /        → مجلة «الدار»
+#   /app/    → واجهة تطبيق ورشة الأثاث (بوضع البيانات التجريبية)
+#
+# التشغيل: Settings → Pages → Source = GitHub Actions
+
+name: نشر على GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: تنزيل الملفات
+        uses: actions/checkout@v4
+
+      - name: تجهيز مجلد النشر
+        run: |
+          mkdir -p _site
+          cp -r magazine/. _site/
+          mkdir -p _site/app
+          cp -r app/presentation/. _site/app/
+          # ملف بيمنع Jekyll من معالجة الملفات
+          touch _site/.nojekyll
+
+      - name: إعداد Pages
+        uses: actions/configure-pages@v5
+
+      - name: رفع الملفات
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: النشر
+        id: deployment
+        uses: actions/deploy-pages@v4

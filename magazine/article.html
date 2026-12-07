@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقال — مجلة الدار</title>
+  <meta name="description" content="مقال من مجلة الدار عن الأثاث والديكور." />
+  <meta name="theme-color" content="#f7efe2" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="css/magazine.css" />
+</head>
+
+<body>
+  <!-- ==========================================================
+       صفحة المقال: بتقرأ ?id= من الرابط وتعرض المقال المطلوب
+       مثال: article.html?id=colors
+       ========================================================== -->
+
+  <header class="masthead masthead--compact">
+    <a class="masthead__back" href="index.html" id="backLink">
+      <span aria-hidden="true">→</span> رجوع للمجلة
+    </a>
+
+    <div class="masthead__brand">
+      <span class="masthead__title masthead__title--sm">الدار</span>
+      <span class="masthead__tagline masthead__tagline--sm">مجلة الأثاث والديكور</span>
+    </div>
+
+    <span class="masthead__issue" id="issueLine">العدد الأول</span>
+  </header>
+
+  <main class="wrap article">
+    <header class="article__head" id="articleHead"></header>
+
+    <div class="article__art" id="articleArt"></div>
+
+    <article class="article__body" id="articleBody"></article>
+
+    <section class="section" id="related" aria-labelledby="relatedTitle">
+      <div class="section__head">
+        <h2 class="section__title" id="relatedTitle">اقرأ أيضًا</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <h3>الدار</h3>
+        <p>مجلة إلكترونية عربية عن الأثاث والديكور.</p>
+      </div>
+      <div>
+        <h3>الأقسام</h3>
+        <ul>
+          <li>ديكور</li>
+          <li>أثاث</li>
+          <li>تنجيد</li>
+          <li>ستائر</li>
+        </ul>
+      </div>
+      <div>
+        <h3>عن المجلة</h3>
+        <p>موقع ثابت بيشتغل من غير سيرفر، ومحتواه في <code>js/data.js</code>.</p>
+      </div>
+    </div>
+    <p class="site-foot__bottom">مجلة «الدار» — مشروع تعليمي · جميع المقالات للعرض التوضيحي</p>
+  </footer>
+
+  <script src="js/covers.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/magazine.js"></script>
+</body>
+</html>

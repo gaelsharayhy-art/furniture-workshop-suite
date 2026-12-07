@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدار — مجلة الأثاث والديكور</title>
+  <meta name="description" content="مجلة إلكترونية عربية عن الأثاث والديكور: أفكار، نصائح، ودلائل عملية لتأثيث البيت." />
+  <meta name="theme-color" content="#f7efe2" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="css/magazine.css" />
+</head>
+
+<body>
+  <!-- ==========================================================
+       مجلة «الدار» — موقع ثابت (HTML + CSS + JS بس)
+       ممكن تتفتح من ملف مباشر أو من GitHub Pages من غير سيرفر.
+       ========================================================== -->
+
+  <header class="masthead" id="top">
+    <div class="masthead__top">
+      <span id="issueLine">العدد الأول · ديسمبر ٢٠٢٦</span>
+      <span class="masthead__ornament" aria-hidden="true">✦</span>
+      <span>مجلة الأثاث والديكور</span>
+    </div>
+
+    <h1 class="masthead__title">
+      <span class="masthead__star" aria-hidden="true">❖</span>
+      الدار
+      <span class="masthead__star" aria-hidden="true">❖</span>
+    </h1>
+    <p class="masthead__tagline">أفكار ونصائح تجعل البيت أدفأ وأجمل</p>
+
+    <nav class="nav" aria-label="أقسام المجلة">
+      <a href="#top">الرئيسية</a>
+      <a href="#picks">المقالات</a>
+      <a href="#sections">الأقسام</a>
+      <a href="#about">عن المجلة</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ملف العدد -->
+    <section class="hero" id="featured" aria-label="ملف العدد"></section>
+
+    <!-- المقالات -->
+    <section class="section" id="picks" aria-labelledby="picksTitle">
+      <div class="section__head">
+        <h2 class="section__title" id="picksTitle">مختارات العدد</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="chips" id="catChips" role="group" aria-label="فلترة المقالات بالقسم"></div>
+      <div class="grid" id="picksGrid"></div>
+    </section>
+
+    <!-- شريط اقتباس -->
+    <section class="band">
+      <p class="band__quote">البيت الجميل ليس أكثر الأثاث، بل القطعة الصحيحة في المكان الصحيح.</p>
+      <span class="band__label">قاعدة ذهبية</span>
+    </section>
+
+    <!-- الأقسام -->
+    <section class="section" id="sections" aria-labelledby="sectionsTitle">
+      <div class="section__head">
+        <h2 class="section__title" id="sectionsTitle">أقسام المجلة</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="tiles" id="sectionTiles"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot" id="about">
+    <div class="site-foot__inner">
+      <div>
+        <h3>الدار</h3>
+        <p>
+          مجلة إلكترونية عربية عن الأثاث والديكور. نكتب عن القرارات الصغيرة
+          التي تغيّر شكل البيت: لون، مقاس، قماش، وضوء.
+        </p>
+      </div>
+      <div>
+        <h3>الأقسام</h3>
+        <ul>
+          <li>ديكور</li>
+          <li>أثاث</li>
+          <li>تنجيد</li>
+          <li>ستائر</li>
+        </ul>
+      </div>
+      <div>
+        <h3>عن المجلة</h3>
+        <p>
+          موقع ثابت بيشتغل من غير سيرفر، ومحتواه في ملف واحد:
+          <code>js/data.js</code>. تقدر تضيف عددًا جديدًا بمقالات جديدة
+          من غير ما تلمس التصميم.
+        </p>
+      </div>
+    </div>
+    <p class="site-foot__bottom">مجلة «الدار» — مشروع تعليمي · جميع المقالات للعرض التوضيحي</p>
+  </footer>
+
+  <script src="js/covers.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/magazine.js"></script>
+</body>
+</html>
